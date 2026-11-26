@@ -25,7 +25,7 @@ export class EventEffects {
     this.action$.pipe(
       ofType(LOAD_EVENTS),
       exhaustMap((action: IEventTypeStoreRequestModel) => {
-        return this.eventService.getEvents(action.data.eventType).pipe(
+        return this.eventService.getEvents().pipe(
           map((data) => {
             return loadeventssuccess({ events: data });
           })

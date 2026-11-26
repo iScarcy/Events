@@ -20,9 +20,8 @@ export class RecurringEventsService {
 
   
 
-  getEvents(eventsType:string):Observable<IEvents[]>{
-    eventsType = "recurring";
-    return this.httpEvents.get<IEventsDto[]>(baseApiUrl+eventsType).pipe(
+  getEvents():Observable<IEvents[]>{
+    return this.httpEvents.get<IEventsDto[]>(baseApiUrl).pipe(
       map(events => events.map(event => ({codEvent: event.eventID, type:event.eventType, date: event.dateEvent, description: event.description, typeID: event.eventTypeID, entityTypeID: event.entityTypeID, eventActionResult: EventActionResult.None})))
     );
   }

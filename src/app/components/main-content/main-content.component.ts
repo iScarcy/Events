@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { Observable, take } from 'rxjs';
 import { IEvents } from 'src/app/models/interfaces/IEvents';
 import { RecurringEventsService } from 'src/app/services/recurring-events.service';
 import { changeDateEvent, loadevents, loadeventsByDays, loadeventssuccess } from 'src/app/shared/store/events.actions';
 import { IEventsModel, IEventTypeRequestModel } from 'src/app/shared/store/events.model';
+import { selectEventsByType, selectEventsState } from 'src/app/shared/store/events.selector';
 import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
 
 import { FormControl, FormGroup } from '@angular/forms';
@@ -52,19 +53,36 @@ export class MainContentComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+   
+   
     
-   // const selected = model<Date | null>(null);
+      
+    this.events$ = this.store.select(selectEventsState);
+    this.store.select(selectEventsState).pipe(take(1)).subscribe(({ events }) => {
+      if (events.length === 0) {
+        const request: IEventTypeRequestModel = {
+          eventType: "all"
+        };
+
+        this.store.dispatch(loadevents({ data: request }));
+      }
+    });
 
     this.store.select(getRouterInfo).subscribe(url =>{
-       
+      console.log("url:"+url); 
       if (url != null) {
+       /*
         switch(url){
+            case "birthdays": 
+              this.viewCalendar = false;
+              this.events$ = this.store.select(selectEventsByType("Compleanno"));
+            break;
             case "all":
             case "namedays":
-            case "birthdays": 
+            case "events":
                 
                 this.viewCalendar = false;
-                
+                this.events$ = this.store.select(selectEventsState);
                 var request: IEventTypeRequestModel = {
                   eventType: url
                 };
@@ -93,9 +111,11 @@ export class MainContentComponent implements OnInit {
               
               this.store.dispatch(loadeventsByDays({data: daysRequest}));
               break;
-        }
+        }*/
         this.mainLabel = this.getMainLabel(url);
-      }else{
+
+      }
+      /*else{
         this.viewCalendar = false;
         console.log("today?");
         this.mainLabel = this.getMainLabel("today");
@@ -104,19 +124,18 @@ export class MainContentComponent implements OnInit {
             to: this.today
         }
         
-        this.store.dispatch(loadeventsByDays({data: daysRequest}));
+       // this.store.dispatch(loadeventsByDays({data: daysRequest}));
       }
-     
+     */
      
     })
-    
-    this.events$ = this.store.select("events");
 
   }
 
     getMainLabel(pageUrl:string):string{
      
       switch(pageUrl){
+        case "events":
         case "all":
           return "Tutti";
         case "namedays":

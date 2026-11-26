@@ -3,7 +3,13 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainContentComponent } from './components/main-content/main-content.component';
 
 const routes: Routes = [
-
+  {
+    path: "events",
+    children: [
+      { path: "", component: MainContentComponent },
+      { path: ":eventType", component: MainContentComponent }
+    ]
+  },
   {path:":eventType", component: MainContentComponent},
   {path:"", component: MainContentComponent}
 ];
