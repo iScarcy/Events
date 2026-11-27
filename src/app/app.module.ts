@@ -1,5 +1,7 @@
-import { NgModule, isDevMode } from '@angular/core';
+import { LOCALE_ID, NgModule, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { registerLocaleData } from '@angular/common';
+import localeIt from '@angular/common/locales/it';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -7,6 +9,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MaterialModule } from 'src/app/shared/material.module';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { MainContentComponent } from './components/main-content/main-content.component';
+import { EventsDashboardComponent } from './components/events-dashboard/events-dashboard.component';
 import { SidenavComponent } from './components/sidenav/sidenav.component';
 import { ToolbarComponent } from './components/toolbar/toolbar.component';
 import { RouterModule, RouterState, Routes } from '@angular/router';
@@ -37,10 +40,13 @@ import {
   MAT_MOMENT_DATE_ADAPTER_OPTIONS
 } from '@angular/material-moment-adapter';
 
+registerLocaleData(localeIt);
+
 @NgModule({
   declarations: [
     AppComponent,
     MainContentComponent,
+    EventsDashboardComponent,
     SidenavComponent,
     ToolbarComponent,
     EventComponent,
@@ -66,6 +72,7 @@ import {
     
   ],
   providers: [
+    { provide: LOCALE_ID, useValue: 'it-IT' },
      { provide: MAT_DATE_LOCALE, useValue: 'it-IT' },
 
   {

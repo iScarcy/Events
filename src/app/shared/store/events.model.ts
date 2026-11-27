@@ -8,6 +8,17 @@ export interface IEventsModel{
    
 }
 
+export interface IEventTypeSummary {
+    type: string;
+    count: number;
+}
+
+export interface IMonthlyEventSummary {
+    total: number;
+    categories: IEventTypeSummary[];
+}
+
+
 export interface IStoreModel{
     data: IEventsModel,
     type:string

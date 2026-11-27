@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, take } from 'rxjs';
@@ -49,15 +50,14 @@ export class MainContentComponent implements OnInit {
   constructor(
     private store:Store<AppStateModel>,
     private dialog: MatDialog,
-    private _datepipe: DatePipe
+    private _datepipe: DatePipe,
+    private changeDetectorRef: ChangeDetectorRef,
+    private destroyRef: DestroyRef
   ) {}
 
   ngOnInit(): void {
    
    
-    
-      
-    this.events$ = this.store.select(selectEventsState);
     this.store.select(selectEventsState).pipe(take(1)).subscribe(({ events }) => {
       if (events.length === 0) {
         const request: IEventTypeRequestModel = {
@@ -68,10 +68,29 @@ export class MainContentComponent implements OnInit {
       }
     });
 
-    this.store.select(getRouterInfo).subscribe(url =>{
+    this.store.select(getRouterInfo).pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(url =>{
       console.log("url:"+url); 
       if (url != null) {
-       /*
+       switch(url){
+            case "birthdays": 
+              this.viewCalendar = false;
+              this.events$ = this.store.select(selectEventsByType("Compleanno"));
+              console.log("br");
+            break;
+            case "namedays": 
+              this.viewCalendar = false;
+              this.events$ = this.store.select(selectEventsByType("Onomastico"));
+              console.log("name")
+            break;
+            case "all":
+              this.viewCalendar = false;
+              this.events$ = this.store.select(selectEventsState);
+              console.log("al")
+              break;
+       }
+        /*
         switch(url){
             case "birthdays": 
               this.viewCalendar = false;
@@ -113,6 +132,7 @@ export class MainContentComponent implements OnInit {
               break;
         }*/
         this.mainLabel = this.getMainLabel(url);
+        this.changeDetectorRef.markForCheck();
 
       }
       /*else{
