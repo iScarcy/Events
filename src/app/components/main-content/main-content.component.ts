@@ -34,9 +34,7 @@ import { AppStateModel } from 'src/app/shared/store/Global/AppState.model';
 export class MainContentComponent implements OnInit {
   events: IEvents[] = [];
   mainLabel: string = "";
-  viewCalendar: boolean = false;
  
-
   today: Date = new Date();
 
   readonly range = new FormGroup({
@@ -75,19 +73,14 @@ export class MainContentComponent implements OnInit {
       if (url != null) {
        switch(url){
             case "birthdays": 
-              this.viewCalendar = false;
               this.events$ = this.store.select(selectEventsByType("Compleanno"));
-              console.log("br");
             break;
             case "namedays": 
-              this.viewCalendar = false;
               this.events$ = this.store.select(selectEventsByType("Onomastico"));
               console.log("name")
             break;
             case "all":
-              this.viewCalendar = false;
               this.events$ = this.store.select(selectEventsState);
-              console.log("al")
               break;
        }
         /*
