@@ -3,10 +3,6 @@
     <h1 class="selected-date">{{ selectedDateForDisplay | date: 'EEEE d MMMM y' : '' : 'it-IT' }}</h1>
 
     <section class="dashboard-section" aria-labelledby="daily-events-heading">
-      <h2 id="daily-events-heading">
-        Eventi del {{ selectedDateForDisplay | date: 'dd/MM/yyyy' : '' : 'it-IT' }}
-      </h2>
-
       <ng-container *ngIf="selectedEvents$ | async as events">
         <p *ngIf="events.length === 0" class="empty-message">
           Nessun evento per questa data.
@@ -48,6 +44,7 @@
       <mat-calendar
         [selected]="selectedDate"
         [startAt]="selectedDate"
+        [dateClass]="eventDateClass"
         (selectedChange)="onDateSelected($event)">
       </mat-calendar>
     </mat-card>
